@@ -126,10 +126,10 @@
   (() => {
     if (!$('#plist')) return;
     const data = [
-      { t: 'Healthcare & Social Wellbeing', c: '#0454a1', img: 'p1.jpg', d: '[Placeholder] Primary care, prevention and psychosocial support for every family.' },
-      { t: 'Education & Human Empowerment', c: '#147548', img: 'p2.jpg', d: '[Placeholder] Learning, digital skills and training that open doors to opportunity.' },
-      { t: 'Economic Development', c: '#29a9e1', img: 'p3.jpg', d: '[Placeholder] Incubation, microfinance and market access for local entrepreneurs.' },
-      { t: 'Community Resilience', c: '#4f9579', img: 'p4.jpg', d: '[Placeholder] Strengthening communities to face crises and rebuild together.' }
+      { t: 'Healthcare &amp; Social Wellbeing', c: '#0454a1', img: 'p1.jpg', d: 'Providing high-quality healthcare &amp; social services for the Bekaa community', h: 'healthcare.html' },
+      { t: 'Education &amp; Human Empowerment', c: '#147548', img: 'p2.jpg', d: 'Building skills, confidence, and opportunity for every young mind', h: 'education.html' },
+      { t: 'Economic Development &amp; Livelihoods', c: '#29a9e1', img: 'p3.jpg', d: 'Expanding economic opportunity, strengthening local businesses and entrepreneurship, and creating sustainable livelihoods', h: 'economic-development.html' },
+      { t: 'Community Resilience &amp; Sustainability', c: '#4f9579', img: 'p4.jpg', d: 'Building Local Systems, Governance, and Environmental Practices for Thriving Communities in the Bekaa', h: 'community-resilience.html' }
     ];
     const list = $('#plist'), svg = $('#wheelSvg'), wheel = $('#wheel'), photo = $('#wheelPhoto'), label = $('#wheelLabel');
     const C = 260, R = 238, GAP = 5, NS = 'http://www.w3.org/2000/svg';
@@ -145,7 +145,7 @@
       s.style.setProperty('--dx', Math.cos(mid * Math.PI / 180) * 12 + 'px'); s.style.setProperty('--dy', Math.sin(mid * Math.PI / 180) * 12 + 'px');
       ring.appendChild(s); segs.push(s);
       const li = document.createElement('li'); li.className = 'pitem rv'; li.style.setProperty('--c', p.c); li.style.setProperty('--i', i); li.tabIndex = 0;
-      li.innerHTML = `<div class="pnum"><svg viewBox="0 0 64 64"><circle class="ring" cx="32" cy="32" r="28"/></svg><span>${i + 1}</span></div><div class="ptitle">${p.t.replace('&', '&amp;')}</div><div class="acc"><div class="acc-in"><p>${p.d}</p><a href="#pillars">Learn more <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div>`;
+      li.innerHTML = `<div class="pnum"><svg viewBox="0 0 64 64"><circle class="ring" cx="32" cy="32" r="28"/></svg><span>${i + 1}</span></div><div class="ptitle">${p.t}</div><div class="acc"><div class="acc-in"><p>${p.d}</p><a href="#pillars">Learn more <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div>`;
       list.appendChild(li); lis.push(li); io.observe(li);
       const im = document.createElement('img'); im.dataset.img = p.img; im.alt = ''; photo.appendChild(im); loadImg(im); pics.push(im);
       const act = () => goTo(i);
@@ -184,7 +184,7 @@
       segs.forEach((s, k) => s.classList.toggle('is-active', k === i));
       lis.forEach((l, k) => l.classList.toggle('is-active', k === i));
       pics.forEach((p, k) => p.classList.toggle('is-on', k === i));
-      label.textContent = data[i].t;
+      label.textContent = data[i].t.replace(/&amp;/g, '&');
     }
     angle = -45; draw(); set(0);
     if (!reduce) {
@@ -251,7 +251,7 @@
     const show = t => {
       const i = +t.dataset.i, [n, c] = g[i];
       tt.style.setProperty('--c', c);
-      tt.innerHTML = `<b><i></i>SDG ${i + 1} · ${n}</b><span>${focus.has(i + 1) ? 'Directly supported by our programs' : 'Contributes through partnerships'}</span>`;
+      tt.innerHTML = `<b><i></i>SDG ${i + 1} · ${n}</b><span>Sustainable Development Goal ${i + 1}</span>`;
       const wr = wrap.getBoundingClientRect(), r = t.getBoundingClientRect();
       const x = Math.min(Math.max(r.left - wr.left + r.width / 2 - tt.offsetWidth / 2, 0), wr.width - tt.offsetWidth);
       tt.style.setProperty('--tt-x', x + 'px'); tt.style.setProperty('--tt-y', (r.top - wr.top - tt.offsetHeight - 12) + 'px');
