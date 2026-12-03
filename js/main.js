@@ -7,7 +7,17 @@
   const IMG = 'assets/img/';
 
   /* ---------- Images: resolve data-img, graceful placeholder if missing ---------- */
+  /* Focus point per photo ("x% y%"): decides which part stays visible when a photo is cropped
+     to a frame. Keeps heads in view. Add a line when you add a new photo that crops badly. */
+  const FOCUS = {
+    'news-first-lady-meeting.jpg': '50% 12%', 'news-first-lady-visit.jpg': '50% 35%', 'news-eye-care.jpg': '50% 25%',
+    'news-saint-joseph-first-aid.jpg': '50% 35%', 'news-biat-mou.jpg': '50% 40%', 'news-health-campaigns-cases.jpg': '50% 40%',
+    'news-sanad-palliative-care.jpg': '40% 50%', 'news-lau-diabetes.jpg': '50% 20%', 'news-zahle-breast-cancer.jpg': '30% 40%',
+    'news-qab-elias.jpg': '25% 50%', 'news-usek-first-aid.jpg': '50% 30%', 'news-sociallab-mou.jpg': '55% 25%',
+    'news-lau-mou.jpg': '8% 50%', 'news-lari-mou.jpg': '80% 40%', 'founders.jpg': '50% 30%', 'team.jpg': '50% 35%'
+  };
   function loadImg(img) {
+    if (FOCUS[img.dataset.img]) img.style.objectPosition = FOCUS[img.dataset.img];
     img.addEventListener('error', () => {
       if (img.dataset.fallback) {
         const s = document.createElement('span');
